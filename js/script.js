@@ -4,13 +4,13 @@ const mainBtn = document.getElementById("check-btn");
 const chancesDisplay = document.getElementById("chances");
 
 let randomNumber = Math.floor(Math.random() * 100) + 1;
-let chances = 10;
+let chances = 0;
 let isGameOver = false;
 
 function compare() {
     if (isGameOver) {
         randomNumber = Math.floor(Math.random() * 100) + 1;
-        chances = 10;
+        chances = 0;
         isGameOver = false;
         
         input.value = "";
@@ -30,13 +30,13 @@ function compare() {
         return;
     }
 
-    chances--;
+    chances++;
     chancesDisplay.innerText = chances;
     
     if (userGuess === randomNumber) {
         hint.innerText = "Correct! You won!";
         isGameOver = true;
-    } else if (chances === 0) {
+    } else if (chances === 10) {
         hint.innerText = "Game Over! It was " + randomNumber;
         isGameOver = true;
     } else if (userGuess > randomNumber){
